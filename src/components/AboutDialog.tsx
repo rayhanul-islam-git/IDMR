@@ -26,8 +26,9 @@ export const AboutDialog: React.FC<AboutDialogProps> = ({ onClose }) => {
               alt={DEVELOPER_INFO.developerName}
             />
             <div style={{ flex: 1 }}>
-              <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)' }}>
-                {DEVELOPER_INFO.fullName}
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 16, fontWeight: 700, color: 'var(--text-primary)' }}>
+                <img src="./favicon.svg" alt="IDMR Logo" width={24} height={24} style={{ borderRadius: 5 }} />
+                <span>{DEVELOPER_INFO.fullName}</span>
               </div>
               <div style={{ fontSize: 12, color: 'var(--text-accent)', fontWeight: 600 }}>
                 Version {DEVELOPER_INFO.version} · Crafted by {DEVELOPER_INFO.developerName} ({DEVELOPER_INFO.shortName})

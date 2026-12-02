@@ -201,7 +201,13 @@ export const MenuBar: React.FC<MenuBarProps> = ({
       </div>
 
       <div className="idm-brand-pill">
-        <span className="idm-brand-dot" />
+        <img
+          src="./favicon.svg"
+          alt="IDMR Logo"
+          width={18}
+          height={18}
+          style={{ borderRadius: 3 }}
+        />
         <span>IDMR — Internet Download Manager by Rayhan</span>
       </div>
     </div>

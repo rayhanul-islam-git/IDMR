@@ -11,6 +11,13 @@ export const WebLandingBanner: React.FC<WebLandingBannerProps> = ({ onOpenAbout,
   return (
     <div className="web-banner">
       <div className="web-banner-left">
+        <img
+          src="./favicon.svg"
+          alt="IDMR Logo"
+          width={24}
+          height={24}
+          style={{ borderRadius: 5, flexShrink: 0, boxShadow: '0 1px 4px rgba(0,0,0,0.3)' }}
+        />
         <span className="web-banner-badge">LIVE WEB DEMO</span>
         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
           <strong>IDMR (IDM by Rayhan)</strong> — Interactive multi-segment Internet Download Manager clone. Try <strong>Resume</strong>, <strong>Add URL</strong>, or <strong>Dark Mode</strong> below!
