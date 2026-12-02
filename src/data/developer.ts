@@ -1,0 +1,30 @@
+export const DEVELOPER_INFO = {
+  appName: 'IDMR',
+  fullName: 'IDMR (IDM by Rayhan)',
+  tagline: 'Internet Download Manager Clone — Engineered by Rayhan',
+  version: '1.0.0 (Build 2026)',
+  developerName: 'Rayhanul Islam',
+  shortName: 'Rayhan',
+  avatarUrl: 'https://avatars.githubusercontent.com/u/312348815?v=4',
+  title: 'B.Sc. (Engg.) in Educational Technology and Engineering',
+  institution: 'University of Frontier Technology, Bangladesh (UFTB)',
+  honors: "2nd Merit Position · Dean's Award (2022–2026)",
+  location: 'Bangladesh',
+  bio: 'Research-oriented software engineer and AI/ML researcher focusing on Artificial Intelligence, Medical Image Analysis, Explainable AI (XAI), Full-Stack Web & Desktop Engineering.',
+  email: 'rayhanuftb@gmail.com',
+  githubUrl: 'https://github.com/rayhanul-islam-git',
+  repoUrl: 'https://github.com/rayhanul-islam-git/IDMR',
+  releasesUrl: 'https://github.com/rayhanul-islam-git/IDMR/releases/latest',
+  linkedinUrl: 'https://www.linkedin.com/in/rayhanuftb',
+  publications: [
+    'ACM ICPS Conference Paper (ICEFronT 2026) — Comparative Analysis of ML Models for Predicting Mental Health Issues: Gender Bias & Explainability',
+    'Co-Author, Shikshapoddhoti O Projuktigoto Rupantor (Adarsha Publishers, 2026 · ISBN: 9789843947352)',
+    'Undergraduate Thesis: BreastNet-WVX — Hybrid MultiNet Ensemble for Multiclass BI-RADS Classification',
+  ],
+  reaEvidence: {
+    binaryEvidenceId: 'ev_af246d59890dcb707ef34c4928e28ac80c0ae41908754e048d4281cbc897bb75',
+    extensionEvidenceId: 'ev_952e50497a9ca95bcaaa3d9db061046058e0564db918f53b1c20418a965d75ee',
+    summary:
+      'Reverse-engineered from IDMan.exe (436 PE resources: 105 dialogs, 174 bitmaps, 37 string tables, 3 toolbars) and IDMGCExt.crx v6.43.1 (Manifest V3, 36,582 AST nodes) using REA.',
+  },
+};

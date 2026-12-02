@@ -1,0 +1,14 @@
+{
+  "extension_desc": {
+    "message": "Capture and accelerate downloads with IDMR (IDM by Rayhan)"
+  },
+  "menu_download_link": {
+    "message": "Download with IDMR"
+  },
+  "menu_download_all": {
+    "message": "Download all links with IDMR"
+  },
+  "menu_download_selected": {
+    "message": "Download selected links with IDMR"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "IDMR Integration Module (IDM by Rayhan)",
+  "description": "__MSG_extension_desc__",
+  "version": "1.0.0",
+  "author": "Rayhanul Islam (Rayhan)",
+  "homepage_url": "https://github.com/rayhanul-islam-git/IDMR",
+  "default_locale": "en",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "IDMR — Internet Download Manager by Rayhan",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "contextMenus",
+    "downloads",
+    "storage",
+    "tabs",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:17890/*"
+  ]
+}

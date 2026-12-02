@@ -1,0 +1,79 @@
+{
+  "name": "idmr",
+  "version": "1.0.0",
+  "description": "IDMR (IDM by Rayhan) — A faithful, high-speed multi-segment Internet Download Manager clone for Windows, Chrome/Edge, and Web, engineered via REA reverse engineering.",
+  "author": {
+    "name": "Rayhanul Islam (Rayhan)",
+    "email": "rayhanuftb@gmail.com",
+    "url": "https://github.com/rayhanul-islam-git"
+  },
+  "license": "MIT",
+  "main": "dist-electron/main.js",
+  "homepage": "https://github.com/rayhanul-islam-git/IDMR",
+  "scripts": {
+    "dev:web": "vite",
+    "build:web": "tsc --noEmit && vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build": "npm run build:web && npm run build:electron",
+    "start:electron": "npm run build && electron .",
+    "dist:win": "npm run build && electron-builder --win portable nsis",
+    "pack:ext": "node scripts/pack-extension.cjs",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "lucide-react": "^0.469.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  },
+  "build": {
+    "appId": "com.rayhan.idmr",
+    "productName": "IDMR - IDM by Rayhan",
+    "copyright": "Copyright © 2026 Rayhanul Islam (Rayhan)",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist-web/**/*",
+      "dist-electron/**/*",
+      "electron/native-host/**/*",
+      "public/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        },
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "public/icon.png"
+    },
+    "portable": {
+      "artifactName": "IDMR-v${version}-win-x64-portable.${ext}"
+    },
+    "nsis": {
+      "artifactName": "IDMR-v${version}-win-x64-setup.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "IDMR (IDM by Rayhan)"
+    }
+  }
+}

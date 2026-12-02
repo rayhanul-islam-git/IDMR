@@ -1,0 +1,948 @@
+/* IDMR (IDM by Rayhan) — Faithful Internet Download Manager UI Theme
+   Default: Crisp IDM Light Mode | Toggleable: Modern IDM Dark Mode */
+
+:root,
+[data-theme='light'] {
+  --bg-app: #f3f6fa;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f8fafd;
+  --bg-menubar: #f7f9fc;
+  --bg-toolbar-top: #ffffff;
+  --bg-toolbar-bot: #e8f0f9;
+  --bg-sidebar: #f5f8fc;
+  --bg-header: #eef3f9;
+  --bg-status: #edf2f8;
+  --bg-modal: #f7f9fc;
+  --bg-input: #ffffff;
+  --bg-hover: #e3effc;
+  --bg-selected: #cce4ff;
+  --bg-selected-border: #7cb4f5;
+  --bg-row-stripe: #fafcff;
+
+  --border-subtle: #d5dfec;
+  --border-strong: #b6c6db;
+  --border-input: #b8c7da;
+
+  --text-primary: #152236;
+  --text-secondary: #4a5d75;
+  --text-muted: #6e8098;
+  --text-accent: #0f5cc0;
+
+  --idm-blue: #1666d4;
+  --idm-blue-dark: #0c479d;
+  --idm-green: #1ea844;
+  --idm-green-light: #47d66d;
+  --idm-red: #d93025;
+  --idm-amber: #d97706;
+  --idm-purple: #6d28d9;
+
+  --shadow-modal: 0 18px 48px rgba(15, 35, 66, 0.22), 0 2px 8px rgba(15, 35, 66, 0.1);
+  --shadow-menu: 0 8px 24px rgba(15, 35, 66, 0.16);
+}
+
+[data-theme='dark'] {
+  --bg-app: #12151b;
+  --bg-surface: #181c24;
+  --bg-surface-alt: #1d222c;
+  --bg-menubar: #161a22;
+  --bg-toolbar-top: #232935;
+  --bg-toolbar-bot: #1a1f29;
+  --bg-sidebar: #161a22;
+  --bg-header: #1f2531;
+  --bg-status: #151921;
+  --bg-modal: #1c212b;
+  --bg-input: #13171f;
+  --bg-hover: #273142;
+  --bg-selected: #204272;
+  --bg-selected-border: #3d79cc;
+  --bg-row-stripe: #1a1f28;
+
+  --border-subtle: #2b3342;
+  --border-strong: #3b465b;
+  --border-input: #364155;
+
+  --text-primary: #e9eef7;
+  --text-secondary: #a8b5c9;
+  --text-muted: #7c8ba3;
+  --text-accent: #68a8ff;
+
+  --idm-blue: #3b82f6;
+  --idm-blue-dark: #1d4ed8;
+  --idm-green: #22c55e;
+  --idm-green-light: #4ade80;
+  --idm-red: #ef4444;
+  --idm-amber: #f59e0b;
+  --idm-purple: #a78bfa;
+
+  --shadow-modal: 0 20px 56px rgba(0, 0, 0, 0.55);
+  --shadow-menu: 0 10px 28px rgba(0, 0, 0, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+input,
+textarea,
+select,
+.selectable {
+  user-select: text;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  font-size: 12.5px;
+  color: var(--text-primary);
+  background: var(--bg-app);
+}
+
+.idmr-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  background: var(--bg-app);
+}
+
+/* Optional Web Demo Top Banner */
+.web-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 14px;
+  background: linear-gradient(90deg, #0d47a1 0%, #1565c0 55%, #1976d2 100%);
+  color: #ffffff;
+  font-size: 12px;
+  border-bottom: 1px solid #08306b;
+  flex-shrink: 0;
+}
+
+.web-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.web-banner-badge {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-weight: 600;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.web-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.web-banner-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.web-banner-btn:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.web-banner-btn.primary {
+  background: #22c55e;
+  border-color: #16a34a;
+  color: #ffffff;
+}
+
+.web-banner-btn.primary:hover {
+  background: #16a34a;
+}
+
+/* Classic IDM Title + Menu Bar */
+.idm-menubar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+  padding: 0 8px;
+  background: var(--bg-menubar);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.idm-menu-list {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.idm-menu-wrap {
+  position: relative;
+}
+
+.idm-menu-trigger {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-primary);
+  padding: 3px 9px;
+  font-size: 12px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.idm-menu-trigger:hover,
+.idm-menu-trigger.open {
+  background: var(--bg-hover);
+  border-color: var(--border-subtle);
+}
+
+.idm-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 230px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  box-shadow: var(--shadow-menu);
+  padding: 4px;
+  z-index: 200;
+}
+
+.idm-dropdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 6px 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 12px;
+  text-align: left;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.idm-dropdown-item:hover:not(:disabled) {
+  background: var(--bg-selected);
+}
+
+.idm-dropdown-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.idm-dropdown-sep {
+  height: 1px;
+  background: var(--border-subtle);
+  margin: 4px 6px;
+}
+
+.idm-shortcut {
+  color: var(--text-muted);
+  font-size: 11px;
+  margin-left: 16px;
+}
+
+.idm-brand-pill {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.idm-brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--idm-green);
+}
+
+/* Iconic IDM 3D/Modern Toolbar */
+.idm-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 8px;
+  background: linear-gradient(180deg, var(--bg-toolbar-top) 0%, var(--bg-toolbar-bot) 100%);
+  border-bottom: 1px solid var(--border-strong);
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+
+.idm-tool-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 66px;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s, border-color 0.12s, transform 0.08s;
+}
+
+.idm-tool-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--bg-selected-border);
+}
+
+.idm-tool-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.idm-tool-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.idm-tool-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.idm-tool-sep {
+  width: 1px;
+  height: 44px;
+  background: var(--border-subtle);
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+.idm-toolbar-spacer {
+  flex: 1;
+}
+
+/* Main Split Workspace (Sidebar + Table) */
+.idm-workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.idm-sidebar {
+  width: 224px;
+  min-width: 190px;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-strong);
+  padding: 8px 6px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.idm-tree-group {
+  margin-bottom: 4px;
+}
+
+.idm-tree-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.idm-tree-item.child {
+  padding-left: 26px;
+}
+
+.idm-tree-item:hover {
+  background: var(--bg-hover);
+}
+
+.idm-tree-item.active {
+  background: var(--bg-selected);
+  border-color: var(--bg-selected-border);
+  font-weight: 600;
+}
+
+.idm-tree-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.idm-count-badge {
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--bg-header);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Right Content: Search/Filter bar + Table */
+.idm-main-pane {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  background: var(--bg-surface);
+}
+
+.idm-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 10px;
+  background: var(--bg-surface-alt);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.idm-search-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-input);
+  border-radius: 4px;
+  padding: 3px 8px;
+  width: 260px;
+}
+
+.idm-search-box input {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 12px;
+  width: 100%;
+}
+
+.idm-table-wrap {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+}
+
+.idm-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 12px;
+}
+
+.idm-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg-header);
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-align: left;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border-strong);
+  border-right: 1px solid var(--border-subtle);
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.idm-table thead th:hover {
+  background: var(--bg-hover);
+}
+
+.idm-table tbody tr {
+  border-bottom: 1px solid var(--border-subtle);
+  cursor: pointer;
+}
+
+.idm-table tbody tr:nth-child(even) {
+  background: var(--bg-row-stripe);
+}
+
+.idm-table tbody tr:hover {
+  background: var(--bg-hover);
+}
+
+.idm-table tbody tr.selected {
+  background: var(--bg-selected);
+}
+
+.idm-table tbody td {
+  padding: 7px 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
+.idm-file-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.idm-status-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.idm-mini-bar {
+  width: 68px;
+  height: 8px;
+  background: var(--bg-header);
+  border: 1px solid var(--border-subtle);
+  border-radius: 2px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.idm-mini-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--idm-green) 0%, var(--idm-green-light) 100%);
+  transition: width 0.25s linear;
+}
+
+.idm-mini-bar-fill.paused {
+  background: var(--idm-amber);
+}
+
+.idm-mini-bar-fill.error {
+  background: var(--idm-red);
+}
+
+.idm-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 260px;
+  gap: 10px;
+  color: var(--text-muted);
+}
+
+/* Status Bar */
+.idm-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  height: 28px;
+  padding: 0 12px;
+  background: var(--bg-status);
+  border-top: 1px solid var(--border-strong);
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.idm-status-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.idm-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-weight: 600;
+  font-size: 11px;
+}
+
+/* Modals / Dialogs (Authentic Windows IDM Dialog Feel) */
+.idm-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 20, 38, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 400;
+  padding: 16px;
+}
+
+.idm-modal {
+  width: 560px;
+  max-width: 96vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-modal);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  box-shadow: var(--shadow-modal);
+  overflow: hidden;
+}
+
+.idm-modal.wide {
+  width: 680px;
+}
+
+.idm-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px;
+  background: linear-gradient(90deg, #135cc5 0%, #1c74e4 100%);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.idm-modal-close {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+}
+
+.idm-modal-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.idm-modal-body {
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.idm-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--bg-header);
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Forms & Buttons */
+.idm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.idm-field label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.idm-input,
+.idm-select,
+.idm-textarea {
+  width: 100%;
+  padding: 6px 9px;
+  border: 1px solid var(--border-input);
+  border-radius: 4px;
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  outline: none;
+}
+
+.idm-input:focus,
+.idm-select:focus,
+.idm-textarea:focus {
+  border-color: var(--idm-blue);
+  box-shadow: 0 0 0 2px rgba(22, 102, 212, 0.16);
+}
+
+.idm-row {
+  display: flex;
+  gap: 10px;
+}
+
+.idm-row > * {
+  flex: 1;
+}
+
+.idm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.idm-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+
+.idm-btn.primary {
+  background: linear-gradient(180deg, #1d74eb 0%, #1258bc 100%);
+  border-color: #0e4aa3;
+  color: #ffffff;
+}
+
+.idm-btn.primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #2780f5 0%, #1662cf 100%);
+}
+
+.idm-btn.danger {
+  background: var(--idm-red);
+  border-color: #b91c1c;
+  color: #ffffff;
+}
+
+.idm-btn.success {
+  background: var(--idm-green);
+  border-color: #15803d;
+  color: #ffffff;
+}
+
+/* Tabs */
+.idm-tabs {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid var(--border-strong);
+  margin-bottom: 8px;
+}
+
+.idm-tab {
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.idm-tab.active {
+  background: var(--bg-surface);
+  color: var(--text-accent);
+  border-color: var(--border-strong);
+  margin-bottom: -1px;
+}
+
+/* Iconic IDM Progress Dialog Segment Visualizer */
+.idm-progress-grid {
+  display: grid;
+  grid-template-columns: 125px 1fr;
+  gap: 5px 10px;
+  font-size: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  padding: 10px 12px;
+}
+
+.idm-progress-grid .k {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.idm-progress-grid .v {
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.idm-big-progress {
+  height: 22px;
+  background: var(--bg-header);
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+
+.idm-big-progress-fill {
+  height: 100%;
+  background: linear-gradient(180deg, #4ce072 0%, #1da843 100%);
+  transition: width 0.25s linear;
+}
+
+.idm-big-progress-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 11.5px;
+  color: #0b2612;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.idm-segments-bar {
+  display: flex;
+  gap: 2px;
+  height: 16px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  padding: 2px;
+}
+
+.idm-seg-slot {
+  flex: 1;
+  background: var(--bg-header);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.idm-seg-fill {
+  height: 100%;
+  background: linear-gradient(180deg, #3b96ff 0%, #1361cc 100%);
+  transition: width 0.25s linear;
+}
+
+.idm-seg-fill.complete {
+  background: linear-gradient(180deg, #3cd067 0%, #17963a 100%);
+}
+
+.idm-seg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.idm-seg-table th,
+.idm-seg-table td {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+}
+
+.idm-seg-table th {
+  background: var(--bg-header);
+  color: var(--text-secondary);
+}
+
+/* Context Menu */
+.idm-context-menu {
+  position: fixed;
+  min-width: 210px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  box-shadow: var(--shadow-menu);
+  padding: 4px;
+  z-index: 500;
+}
+
+/* About Us Developer Card */
+.about-hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, rgba(22, 102, 212, 0.1) 0%, rgba(30, 168, 68, 0.08) 100%);
+  border: 1px solid var(--border-subtle);
+}
+
+.about-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 2px solid var(--idm-blue);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.about-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+
+.about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.about-link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface-alt);
+  color: var(--text-accent);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 11.5px;
+}
+
+.about-link-pill:hover {
+  background: var(--bg-hover);
+}

@@ -1,0 +1,9 @@
+{
+  "name": "com.rayhan.idmr",
+  "description": "IDMR (IDM by Rayhan) Browser Integration Native Messaging Host",
+  "path": "idmr-msg-host.cmd",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://idmr-extension-placeholder/"
+  ]
+}
