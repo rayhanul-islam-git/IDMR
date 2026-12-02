@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { DEVELOPER_INFO } from '../data/developer';
 import { IdmrWorkspace } from './IdmrWorkspace';
+import { Hero3DVisualizer } from './Hero3DVisualizer';
 
 interface ParityRow {
   feature: string;
@@ -191,49 +192,51 @@ export const ShowcaseSite: React.FC = () => {
 
       {/* Hero Section */}
       <section id="top" className="hero-section">
-        <div className="site-container hero-grid">
-          <div className="hero-logo-ring">
-            <img src="./favicon.svg" alt="IDMR Emblem" />
+        <div className="site-container">
+          <div className="hero-grid">
+            <div className="hero-left">
+              <span className="section-kicker">
+                <Cpu size={13} /> v1.0.0 · Reverse-Engineered with REA · Open Source
+              </span>
+
+              <h1 className="hero-title">
+                <span className="hero-gradient">IDMR</span> — Internet Download Manager by Rayhan
+              </h1>
+
+              <p className="hero-subtitle">
+                A faithful, clean-room reconstruction of Internet Download Manager featuring a real
+                multi-segment HTTP/HTTPS Range 206 acceleration engine (up to 32 parallel connections),
+                pause/resume recovery, Chrome/Edge Manifest V3 browser integration, and classic IDM
+                ergonomics in both Light and Dark themes.
+              </p>
+
+              <div className="hero-cta-row">
+                <a href="#demo" className="cta-btn primary">
+                  <PlayCircle size={16} /> Try Interactive Live Demo
+                </a>
+                <a
+                  href={DEVELOPER_INFO.releasesUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="cta-btn green"
+                >
+                  <Download size={16} /> Download Windows .EXE
+                </a>
+                <a
+                  href={DEVELOPER_INFO.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="cta-btn"
+                >
+                  <Github size={16} /> View GitHub Repo
+                </a>
+              </div>
+            </div>
+
+            <Hero3DVisualizer />
           </div>
 
-          <span className="section-kicker">
-            <Cpu size={13} /> v1.0.0 · Reverse-Engineered with REA · Open Source
-          </span>
-
-          <h1 className="hero-title">
-            <span className="hero-gradient">IDMR</span> — Internet Download Manager by Rayhan
-          </h1>
-
-          <p className="hero-subtitle">
-            A faithful, clean-room reconstruction of Internet Download Manager featuring a real
-            multi-segment HTTP/HTTPS Range 206 acceleration engine (up to 32 parallel connections),
-            pause/resume recovery, Chrome/Edge Manifest V3 browser integration, and classic IDM
-            ergonomics in both Light and Dark themes.
-          </p>
-
-          <div className="hero-cta-row">
-            <a href="#demo" className="cta-btn primary">
-              <PlayCircle size={16} /> Try Interactive Live Demo
-            </a>
-            <a
-              href={DEVELOPER_INFO.releasesUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="cta-btn green"
-            >
-              <Download size={16} /> Download Windows .EXE
-            </a>
-            <a
-              href={DEVELOPER_INFO.repoUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="cta-btn"
-            >
-              <Github size={16} /> View GitHub Repo
-            </a>
-          </div>
-
-          <div className="metrics-grid">
+          <div className="metrics-grid" style={{ margin: '34px auto 0' }}>
             <div className="metric-card">
               <div className="metric-val">1–32×</div>
               <div className="metric-label">Parallel HTTP Range Segments</div>
