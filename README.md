@@ -1,6 +1,8 @@
 <div align="center">
 
-<img src="public/favicon.svg" width="92" height="92" alt="IDMR Logo" />
+<img src="assets/idmr-3d-banner.svg" width="100%" alt="IDMR — Internet Download Manager by Rayhan 3D Showcase Banner" />
+
+<br />
 
 # IDMR — Internet Download Manager by Rayhan
 
